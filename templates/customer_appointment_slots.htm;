@@ -1,0 +1,10 @@
+{% extends "customer_base.html" %}
+
+{% block title %}Browse Appointment Slots — Salon Appointments{% endblock %}
+
+{% block content %}
+<div id="customer-appointment-slots-page" class="page-container">
+  <h1>Browse Appointment Slots</h1>
+  <p>Explore available time slots with stylists.</p>
+</div>
+{% endblock %}

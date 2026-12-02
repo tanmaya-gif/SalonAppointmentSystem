@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Appointment Slot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stylist_add_appointment_slot.css') }}" />
+</head>
+<body>
+  <div id="add-appointment-slot-page" class="add-appointment-slot-page">
+    <aside class="sidebar">
+      <nav>
+        <a
+          href="/stylist/appointment-slots"
+          id="nav-appointment-slots"
+          class="nav-link {% if active_nav == 'appointment_slots' %}active{% endif %}"
+        >
+          Appointment Slots
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h1 id="add-appointment-slot-title">Add Appointment Slot</h1>
+        <p id="add-appointment-slot-subtitle">Create a new salon appointment slot</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category, message in messages %}
+              <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <div id="add-appointment-slot-card" class="form-card">
+        <h2>Slot Details</h2>
+        <p>Enter the appointment slot information</p>
+
+        <form
+          id="add-appointment-slot-form"
+          method="POST"
+          action="/stylist/appointment-slots/add"
+          novalidate
+        >
+          <div class="form-group">
+            <label for="service_name">Service Name</label>
+            <input
+              type="text"
+              id="service_name"
+              name="service_name"
+              value="{{ form_data.service_name if form_data else '' }}"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="slot_date">Slot Date</label>
+            <input
+              type="date"
+              id="slot_date"
+              name="slot_date"
+              value="{{ form_data.slot_date if form_data else '' }}"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="slot_time">Slot Time</label>
+            <input
+              type="time"
+              id="slot_time"
+              name="slot_time"
+              value="{{ form_data.slot_time if form_data else '' }}"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="">Select status</option>
+              <option
+                value="Active"
+                {% if (form_data.status if form_data else 'Active') == 'Active' %}selected{% endif %}
+              >
+                Active
+              </option>
+              <option
+                value="Inactive"
+                {% if (form_data.status if form_data else '') == 'Inactive' %}selected{% endif %}
+              >
+                Inactive
+              </option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              id="add-appointment-slot-submit-btn"
+              class="btn-submit"
+            >
+              Add Appointment Slot
+            </button>
+            <a
+              href="/stylist/appointment-slots"
+              id="add-appointment-slot-cancel-btn"
+              class="btn-cancel"
+            >
+              Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Salon Appointments | Stylist Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/stylist_dashboard.css') }}">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside id="stylist-sidebar" class="sidebar stylist-sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">✂</span>
+                <span>Salon Appointments</span>
+            </div>
+
+            <nav id="stylist-nav" class="stylist-nav">
+
+                <ul class="nav-menu">
+
+                    <li>
+                        <a href="/stylist/dashboard"
+                           id="nav-stylist-dashboard"
+                           class="{% if request.path == '/stylist/dashboard' %}active{% endif %}">
+                            <span class="nav-icon">▦</span>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/stylist/appointment-slots"
+                           id="nav-stylist-appointment-slots"
+                           class="{% if request.path == '/stylist/appointment-slots' %}active{% endif %}">
+                            <span class="nav-icon">◷</span>
+                            <span>Appointment Slots</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/stylist/appointment-requests"
+                           id="nav-stylist-appointment-requests"
+                           class="{% if request.path == '/stylist/appointment-requests' %}active{% endif %}">
+                            <span class="nav-icon">▤</span>
+                            <span>Appointment Requests</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/stylist/service-processing"
+                           id="nav-stylist-service-processing"
+                           class="{% if request.path == '/stylist/service-processing' %}active{% endif %}">
+                            <span class="nav-icon">✧</span>
+                            <span>Service Processing</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/stylist/history"
+                           id="nav-stylist-history"
+                           class="{% if request.path == '/stylist/history' %}active{% endif %}">
+                            <span class="nav-icon">◴</span>
+                            <span>History</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    <span>👤</span>
+                </div>
+
+                <div class="user-details">
+
+                    <span id="stylist-user-name"
+                          class="user-name stylist-user-name">
+                        {{ session.get('user_name', 'Stylist') }}
+                    </span>
+
+                    <span class="role-label">
+                        Stylist
+                    </span>
+
+                </div>
+
+            </div>
+
+            <a href="/logout"
+               id="stylist-logout-link"
+               class="logout-link">
+                Logout
+            </a>
+
+        </aside>
+
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Salon Appointments — Customer{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+</head>
+<body class="portal-body">
+  <div class="portal-layout">
+    <aside id="customer-sidebar" class="sidebar" aria-label="Customer navigation">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <!-- Burgundy scissors SVG icon -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+        </span>
+        <span class="brand-title">Salon Appointments</span>
+      </div>
+
+      <nav id="customer-nav" class="nav-menu">
+        <ul>
+          <li>
+            <a
+              id="nav-customer-dashboard"
+              href="/customer/dashboard"
+              class="{% if active_page == 'dashboard' %}active{% endif %}"
+            >
+              <span class="nav-icon" aria-hidden="true">◫</span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a
+              id="nav-customer-appointment-slots"
+              href="/customer/appointment-slots"
+              class="{% if active_page == 'appointment_slots' %}active{% endif %}"
+            >
+              <span class="nav-icon" aria-hidden="true">◷</span>
+              <span>Browse Appointment Slots</span>
+            </a>
+          </li>
+          <li>
+            <a
+              id="nav-customer-appointments"
+              href="/customer/appointments"
+              class="{% if active_page == 'appointments' %}active{% endif %}"
+            >
+              <span class="nav-icon" aria-hidden="true">📅</span>
+              <span>My Appointments</span>
+            </a>
+          </li>
+          <li>
+            <a
+              id="nav-customer-history"
+              href="/customer/history"
+              class="{% if active_page == 'history' %}active{% endif %}"
+            >
+              <span class="nav-icon" aria-hidden="true">↺</span>
+              <span>History</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar" aria-hidden="true">
+            {{ (session.get('user_name') or 'C')[0]|upper }}
+          </div>
+          <div class="user-meta">
+            <div id="customer-user-name" class="user-name">
+              {{ session.get('user_name', 'Customer') }}
+            </div>
+            <div class="user-role">Customer</div>
+          </div>
+        </div>
+
+        <a id="customer-logout-link" href="/logout" class="logout-link">
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

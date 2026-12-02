@@ -1,0 +1,264 @@
+.stylist-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboard-header {
+  margin-bottom: 4px;
+}
+
+.dashboard-title {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.dashboard-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border: 1px solid #f3d5e0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(122, 28, 59, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.stat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.icon-burgundy {
+  background-color: #fce7ef;
+  color: #7a1c3b;
+}
+
+.icon-orange {
+  background-color: #fff3e6;
+  color: #d97706;
+}
+
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.1;
+}
+
+.activity-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.activity-panel {
+  background-color: #ffffff;
+  border: 1px solid #f3d5e0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(122, 28, 59, 0.04);
+}
+
+.panel-header {
+  margin-bottom: 14px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.recent-requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.recent-requests-table thead th {
+  background-color: #fce7ef;
+  color: #7a1c3b;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f3d5e0;
+}
+
+.recent-requests-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f9e6ee;
+  color: #1f2937;
+}
+
+.recent-requests-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Confirmed = burgundy, Pending = orange, Completed = gray, Rejected = red */
+.status-confirmed {
+  background-color: #fce7ef;
+  color: #7a1c3b;
+}
+
+.status-pending {
+  background-color: #fff3e6;
+  color: #d97706;
+}
+
+.status-completed {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.status-rejected {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 16px 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#recent-appointment-requests-table,
+.recent-requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+#recent-appointment-requests-table thead th,
+.recent-requests-table thead th {
+  background-color: #fce7ef;
+  color: #7a1c3b;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f3d5e0;
+}
+
+#recent-appointment-requests-table tbody td,
+.recent-requests-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f9e6ee;
+  color: #1f2937;
+  vertical-align: middle;
+}
+
+#recent-appointment-requests-table tbody tr:last-child td,
+.recent-requests-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Confirmed = burgundy, Pending = orange, Completed = gray, Rejected = red */
+.status-confirmed {
+  background-color: #fce7ef;
+  color: #7a1c3b;
+}
+
+.status-pending {
+  background-color: #fff3e6;
+  color: #d97706;
+}
+
+.status-completed {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.status-rejected {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+#no-recent-requests,
+.empty-state {
+  margin: 0;
+  padding: 16px 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}

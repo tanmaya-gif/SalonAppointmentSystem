@@ -1,0 +1,122 @@
+{% extends "stylist_base.html" %}
+
+{% block content %}
+
+<div id="stylist-dashboard-page" class="stylist-dashboard">
+
+    <header class="dashboard-header">
+        <h1 id="stylist-dashboard-title">Stylist Dashboard</h1>
+        <p id="stylist-dashboard-subtitle">
+            Overview of your salon appointment system
+        </p>
+    </header>
+
+    <!-- DASHBOARD STATISTICS -->
+    <section id="stats-grid" class="stats-grid">
+
+        <article id="stat-total-slots" class="stat-card">
+            <div class="stat-icon">✂</div>
+            <p>Total Appointment Slots</p>
+            <span id="total-slots-value" class="stat-value">
+                {{ stats.get('total_slots', 0) }}
+            </span>
+        </article>
+
+        <article id="stat-available-slots" class="stat-card">
+            <div class="stat-icon">✓</div>
+            <p>Available Slots</p>
+            <span id="available-slots-value" class="stat-value">
+                {{ stats.get('available_slots', 0) }}
+            </span>
+        </article>
+
+        <article id="stat-pending-requests" class="stat-card">
+            <div class="stat-icon">◷</div>
+            <p>Pending Requests</p>
+            <span id="pending-requests-value" class="stat-value">
+                {{ stats.get('pending_requests', 0) }}
+            </span>
+        </article>
+
+        <article id="stat-active-appointments" class="stat-card">
+            <div class="stat-icon">✓</div>
+            <p>Active Appointments</p>
+            <span id="active-appointments-value" class="stat-value">
+                {{ stats.get('active_appointments', 0) }}
+            </span>
+        </article>
+
+    </section>
+
+    <!-- APPOINTMENT ACTIVITY OVERVIEW -->
+    <section id="appointment-activity-overview"
+             class="activity-section">
+
+        <h2 id="appointment-activity-overview-title"
+            class="section-title">
+            Appointment Activity Overview
+        </h2>
+
+        <article class="recent-requests-panel">
+
+            <h3>Recent Appointment Requests</h3>
+
+            <div class="table-responsive">
+
+                <table id="recent-appointment-requests-table"
+                       class="recent-requests-table">
+
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Appointment Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for request in recent_requests %}
+                        <tr>
+                            <td>
+                                {{ request.get('request_id', 'N/A') }}
+                            </td>
+
+                            <td>
+                                {{ request.get('customer_name', 'N/A') }}
+                            </td>
+
+                            <td>
+                                {{ request.get('service_name', 'N/A') }}
+                            </td>
+
+                            <td>
+                                {{ request.get('appointment_date', 'N/A') }}
+                            </td>
+
+                            <td>
+                                <span class="status-badge status-{{ request.get('status_class', 'pending') }}">
+                                    {{ request.get('status_label', 'Pending') }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                No recent appointment requests.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </article>
+
+    </section>
+
+</div>
+
+{% endblock %}

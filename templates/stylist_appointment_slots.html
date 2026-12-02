@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Slots</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/stylist_appointment_slots.css') }}">
+</head>
+
+<body>
+
+<div id="stylist-appointment-slots-page"
+     class="stylist-appointment-slots-page">
+
+    <aside class="sidebar">
+        <nav>
+            <a href="{{ url_for('stylist.appointment_slots') }}"
+               id="nav-appointment-slots"
+               class="nav-link active">
+                Appointment Slots
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="slots-header">
+            <div>
+                <h1 id="stylist-appointment-slots-title">
+                    Appointment Slots
+                </h1>
+
+                <p id="stylist-appointment-slots-subtitle">
+                    Manage salon appointment slots
+                </p>
+            </div>
+
+            {% if not show_form %}
+            <button type="button"
+                    id="add-appointment-slot-btn"
+                    class="btn-add-slot"
+                    onclick="window.location.href='{{ url_for('stylist.add_appointment_slot') }}'">
+                Add Appointment Slot
+            </button>
+            {% endif %}
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if show_form %}
+
+        <section class="appointment-form-section">
+
+            <h2>Add Appointment Slot</h2>
+
+            <form method="POST"
+                  action="{{ url_for('stylist.add_slot') }}">
+
+                <label for="service_name">Service Name</label>
+                <input type="text"
+                       id="service_name"
+                       name="service_name"
+                       value="{{ form_data.get('service_name', '') }}"
+                       required>
+
+                <label for="slot_date">Slot Date</label>
+                <input type="date"
+                       id="slot_date"
+                       name="slot_date"
+                       value="{{ form_data.get('slot_date', '') }}"
+                       required>
+
+                <label for="slot_time">Slot Time</label>
+                <input type="time"
+                       id="slot_time"
+                       name="slot_time"
+                       value="{{ form_data.get('slot_time', '') }}"
+                       required>
+
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="Active"
+                        {% if form_data.get('status') == 'Active' %}selected{% endif %}>
+                        Active
+                    </option>
+                    <option value="Inactive"
+                        {% if form_data.get('status') == 'Inactive' %}selected{% endif %}>
+                        Inactive
+                    </option>
+                </select>
+
+                <button type="submit" id="save-appointment-slot-btn">
+                    Save Appointment Slot
+                </button>
+
+                <a href="{{ url_for('stylist.appointment_slots') }}">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+        {% else %}
+
+        <section class="appointment-slots-list">
+
+            <h2>Appointment Slots</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for slot in slots %}
+                    <tr>
+                        <td>{{ slot.id }}</td>
+                        <td>{{ slot.service_name }}</td>
+                        <td>{{ slot.slot_date }}</td>
+                        <td>{{ slot.slot_time }}</td>
+                        <td>{{ slot.status }}</td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('stylist.delete_slot', slot_id=slot.id) }}">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">No appointment slots found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

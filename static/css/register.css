@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fce8ed;
+    min-height: 100vh;
+}
+
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.register-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(90, 20, 40, 0.12);
+    text-align: center;
+}
+
+.scissors-icon {
+    font-size: 42px;
+    color: #800020;
+    margin-bottom: 12px;
+}
+
+.register-card h1 {
+    color: #800020;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: #4b2633;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e8c6d0;
+    border-radius: 7px;
+    background-color: #fff4f6;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #800020;
+    box-shadow: 0 0 5px rgba(128, 0, 32, 0.15);
+}
+
+.btn-register {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background-color: #800020;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-register:hover {
+    background-color: #600018;
+}
+
+.login-text {
+    margin-top: 23px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.login-text a {
+    color: #800020;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.message.error {
+    background-color: #ffe5e5;
+    color: #b00020;
+    border: 1px solid #f5b5b5;
+}
+
+.message.success {
+    background-color: #e5f6e9;
+    color: #176b32;
+    border: 1px solid #a9dfb8;
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .register-card h1 {
+        font-size: 23px;
+    }
+}

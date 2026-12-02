@@ -1,0 +1,10 @@
+{% extends "customer_base.html" %}
+
+{% block title %}Customer Dashboard — Salon Appointments{% endblock %}
+
+{% block content %}
+<div id="customer-dashboard-page" class="page-container">
+  <h1>Customer Dashboard</h1>
+  <p>Welcome back, {{ session.get('user_name', 'Customer') }}.</p>
+</div>
+{% endblock %}
